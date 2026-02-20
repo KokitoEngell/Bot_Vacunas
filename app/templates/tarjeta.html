@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <style>
+    body { font-family: Arial; font-size: 12px; }
+    h1 { font-size: 18px; margin-bottom: 4px; }
+    h2 { font-size: 14px; margin-top: 16px; }
+    .box { margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    th, td { border: 1px solid #ddd; padding: 6px; vertical-align: top; }
+    th { background: #f4f4f4; }
+    .muted { color: #666; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h1>Tarjeta / Reporte de Atención</h1>
+
+  <div class="box">
+    <div><b>DNI:</b> {{ paciente.numero_DNI }}</div>
+    <div><b>ID Paciente:</b> {{ paciente.Id_Paciente }}</div>
+    <div><b>Edad:</b> {{ paciente.Edad }}</div>
+    <div class="muted">Generado automáticamente</div>
+  </div>
+
+  <h2>1) Vacunas</h2>
+  {% if vacunas|length == 0 %}
+    <div class="muted">No se encontraron vacunas.</div>
+  {% else %}
+    <table>
+      <tr><th>Fecha</th><th>Código</th><th>Descripción</th></tr>
+      {% for v in vacunas %}
+      <tr>
+        <td>{{ v.Fecha_Atencion }}</td>
+        <td>{{ v.Codigo_Item }}</td>
+        <td>{{ v.Descripcion }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  <h2>2) Controles</h2>
+  {% if controles|length == 0 %}
+    <div class="muted">No se encontraron controles.</div>
+  {% else %}
+    <table>
+      <tr><th>Fecha</th><th>Código</th><th>Descripción</th></tr>
+      {% for c in controles %}
+      <tr>
+        <td>{{ c.Fecha_Atencion }}</td>
+        <td>{{ c.Codigo_Item }}</td>
+        <td>{{ c.Descripcion }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  <h2>3) Otros</h2>
+  {% if otros|length == 0 %}
+    <div class="muted">No se encontraron otros registros.</div>
+  {% else %}
+    <table>
+      <tr><th>Fecha</th><th>Código</th><th>Descripción</th></tr>
+      {% for o in otros %}
+      <tr>
+        <td>{{ o.Fecha_Atencion }}</td>
+        <td>{{ o.Codigo_Item }}</td>
+        <td>{{ o.Descripcion }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</body>
+</html>
